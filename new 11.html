@@ -1,0 +1,41 @@
+<html>
+<head>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+		
+
+  
+    let map = L.map('map').setView([7.8731, 80.7718], 7); // Sri Lanka center
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+    }).addTo(map);
+    L.marker([6.9271, 79.8612]).addTo(map).bindPopup("Colombo!");
+	
+	
+	  
+		  let places = [
+		  { name: "Colombo", coords: [6.9271, 79.8612] },
+		  { name: "Kandy", coords: [7.2906, 80.6337] },
+		  { name: "Battaramulla", coords: [6.904303858627867, 79.92409947824778] },
+		  { name: "Nawinna", coords: [6.857467799507738, 79.91751395126279] },
+		  { name: "Pannipitiya", coords: [6.846152568064922, 79.95148647639591] },
+		  { name: "Maharagama", coords: [6.8449791177821995, 79.93129056287019] }
+		];
+
+		places.forEach(place => {
+		  L.marker(place.coords)
+			.addTo(map)
+			.bindPopup("📍 " + place.name);
+		});
+  </script>
+</body>
+</html>
+
+
